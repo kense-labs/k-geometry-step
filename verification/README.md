@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `58862527cb401d69644ab1c1ed344c3482e994b1`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `e3b228d96da0b9eaf40dfa14e329ceb1482f24af`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为ISO-10303-21 STEP 工程模型交换文件解析，校验头尾标识、HEADER/DATA 分区并统计 #id= 几何实体数。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 7 个，为假的有 9 个。
 - 输入边界为合法 STEP 模型、缺失 HEADER/DATA/END-ISO 标识与无实体文件共 16 组验证。
-- 契约文件 SHA-256 为 `b606b5906e3ff1dd122250903e270570565d1c32d5a90f459120d9c27c09280c`。
+- 契约文件 SHA-256 为 `02cf603e12c27f733cf406e5a91b447c60676be2f9f705fd2bdc2eb1e2afe5f6`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if core::find_tok(doc, 0, "END-ISO-10303-21;") < 0 {` 改为 `    if false {` 后，第 3 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if geometry_step_core::find_tok(doc, 0, "END-ISO-10303-21;") < 0 {` 改为 `    if false {` 后，第 3 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

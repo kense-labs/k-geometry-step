@@ -1,6 +1,6 @@
 # k-geometry-step
 
-K1832 · 工程模型交换 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1832 · 工程模型交换 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 ISO-10303-21 STEP 工程模型交换文件解析，校验头尾标识、HEADER/DATA 分区并统计 #id= 几何实体数。
 
@@ -11,7 +11,7 @@ ISO-10303-21 STEP 工程模型交换文件解析，校验头尾标识、HEADER/D
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import geometry_step;`：
 
 ```sh
-k add kense-labs/k-geometry-step --version "^0.1.0"
+k add kense-labs/k-geometry-step --version "^0.1.1"
 k lock
 k audit
 ```
