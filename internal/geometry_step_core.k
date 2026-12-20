@@ -1,4 +1,4 @@
-namespace core;
+namespace geometry_step_core;
 
 import std;
 

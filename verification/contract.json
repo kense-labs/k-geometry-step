@@ -2,7 +2,7 @@
   "scope": "ISO-10303-21 STEP 工程模型交换文件解析，校验头尾标识、HEADER/DATA 分区并统计 #id= 几何实体数。",
   "domain": "合法 STEP 模型、缺失 HEADER/DATA/END-ISO 标识与无实体文件共 16 组验证。",
   "mutant": [
-    "    if core::find_tok(doc, 0, \"END-ISO-10303-21;\") < 0 {",
+    "    if geometry_step_core::find_tok(doc, 0, \"END-ISO-10303-21;\") < 0 {",
     "    if false {"
   ]
 }
