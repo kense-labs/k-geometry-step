@@ -9,7 +9,7 @@ struct StepModel {
     entity_count: i64  = 0,
 }
 
-fn step_diagnostic(rc: i64) -> const u8[:] {
+inline fn step_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "missing_iso_10303_21_header"; }
     if rc == 2 { return "missing_data_section"; }
@@ -17,7 +17,7 @@ fn step_diagnostic(rc: i64) -> const u8[:] {
     return "no_step_entities_found";
 }
 
-fn import_model(doc: const u8[:]) -> StepModel {
+inline fn import_model(doc: const u8[:]) -> StepModel {
     if geometry_step_core::find_tok(doc, 0, "ISO-10303-21;") != 0 {
         return StepModel { ok: false, rc: 1, .. };
     }

@@ -2,22 +2,22 @@ namespace geometry_step_core;
 
 import std;
 
-fn find_tok(hay: const u8[:], start: i64, needle: const u8[:]) -> i64 {
+inline fn find_tok(hay: const u8[:], start: i64, needle: const u8[:]) -> i64 {
     if needle.len == 0 || start + needle.len > hay.len { return -1; }
     for i in start..(hay.len - needle.len + 1) {
         var ok = true;
         for j in 0..needle.len {
-            if hay[i + j] != needle[j] { ok = false; break; }
+            let k = i + j; if k < 0 || k >= hay.len || hay[k] != needle[j] { ok = false; break; }
         }
         if ok { return i; }
     }
     return -1;
 }
 
-fn count_step_entities(doc: const u8[:], start: i64) -> i64 {
+inline fn count_step_entities(doc: const u8[:], start: i64) -> i64 {
     var cnt: i64 = 0;
     var i = start;
-    while i < doc.len {
+    while i >= 0 && i < doc.len {
         if doc[i] == 35 { // '#'
             var j = i + 1;
             var digits: i64 = 0;
