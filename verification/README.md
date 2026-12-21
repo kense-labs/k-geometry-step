@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `145cca0014b6f5db40fcec2a5381edb67a83de3c`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `1fddd60e2f397c0318f066d81e029a7893438bf4`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为ISO-10303-21 STEP 工程模型交换文件解析，校验头尾标识、HEADER/DATA 分区并统计 #id= 几何实体数。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 7 个，为假的有 9 个。
 - 输入边界为合法 STEP 模型、缺失 HEADER/DATA/END-ISO 标识与无实体文件共 16 组验证。
